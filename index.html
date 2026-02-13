@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+    background:#ffe6f0;
+}
+
+/* ========== LOADING SCREEN ========== */
+#loadingScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#ffe6f0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.loading-text{
+    font-size:22px;
+    font-weight:bold;
+    color:#ff4da6;
+    margin-bottom:20px;
+}
+
+.teddy{
+    font-size:60px;
+    animation: run 1s linear infinite;
+}
+
+@keyframes run{
+    0%{transform: translateX(-100px);}
+    50%{transform: translateX(100px);}
+    100%{transform: translateX(-100px);}
+}
+
+/* ========== ENVELOPE SCREEN ========== */
+#envelopeScreen{
+    display:none;
+    width:100%;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:#fff0f5;
+}
+
+.envelope{
+    width:250px;
+    height:180px;
+    background:#ff99cc;
+    position:relative;
+    border-radius:10px;
+    cursor:pointer;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.envelope:hover{
+    transform:scale(1.05);
+}
+
+.envelope img{
+    width:60px;
+}
+
+.click-text{
+    margin-top:10px;
+    font-weight:bold;
+    color:white;
+}
+
+/* ========== FINAL SCREEN ========== */
+#finalScreen{
+    display:none;
+    width:100%;
+    height:100vh;
+    background:#fff;
+    text-align:center;
+    padding-top:40px;
+    position:relative;
+}
+
+#finalScreen img{
+    width:220px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.birthday-text{
+    margin-top:20px;
+    font-size:22px;
+    color:#ff3399;
+    font-weight:bold;
+    padding:0 20px;
+}
+
+/* Fireworks */
+.firework{
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:red;
+    border-radius:50%;
+    animation: explode 1s ease-out infinite;
+}
+
+@keyframes explode{
+    0%{transform:scale(1); opacity:1;}
+    100%{transform:scale(15); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+    <div class="loading-text">Your surprise is loading...</div>
+    <div class="teddy">🧸</div>
+</div>
+
+<!-- ENVELOPE SCREEN -->
+<div id="envelopeScreen">
+    <div class="envelope" onclick="openFinal()">
+        <img src="https://cdn-icons-png.flaticon.com/512/742/742751.png">
+        <div class="click-text">Click Here</div>
+    </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div id="finalScreen">
+    <!-- REPLACE IMAGE LINK BELOW -->
+    <img src="image.jpg" alt="Birthday Photo">
+
+    <!-- WRITE YOUR CUSTOM MESSAGE BELOW -->
+    <div class="birthday-text">
+        HAPPY BIRTHDAY ❤️<br>
+        Happy Birthday To the Favourite chapter of my life the favourite part of my song✨🤌🏻I hope your 21st Birthday bring lots of happiness and brightness in your life 🥹✨May the almighty fullfill all your dreams and always keep you healthy happy and Handsome 🌻🤌🏻I know I am your headache 💢 but I love the way you talk with me I love the way u listen to me 🎀 You're the cutest man I ever meet before I hope God will bless you with all that things u desire to 🧿🎀 And And And never care about the people who say you are not a good guy always remember you are the best one you grown up under best parenting ♥️ As a Friend I will always trust u always find a best guy in you I will fight if someone say u are wrong I will always with you no matter you are wrong or right 🤌🏻🧿🎀Wish you a very beautiful happiest wala Birthday Un-Romentic boy born on Romantic Day 😂
+    </div>
+</div>
+
+<script>
+
+/* 5-second loading */
+setTimeout(function(){
+    document.getElementById("loadingScreen").style.display="none";
+    document.getElementById("envelopeScreen").style.display="flex";
+},5000);
+
+function openFinal(){
+    document.getElementById("envelopeScreen").style.display="none";
+    document.getElementById("finalScreen").style.display="block";
+    startFireworks();
+}
+
+/* Fireworks Function */
+function startFireworks(){
+    for(let i=0;i<20;i++){
+        let fire=document.createElement("div");
+        fire.className="firework";
+        fire.style.left=Math.random()*100+"%";
+        fire.style.top=Math.random()*100+"%";
+        fire.style.background="hsl(" + Math.random()*360 + ",100%,50%)";
+        document.getElementById("finalScreen").appendChild(fire);
+    }
+}
+
+</script>
+
+</body>
+</html>
